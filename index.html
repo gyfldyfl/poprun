@@ -3,21 +3,515 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="POPRUN - 디저트 팝업 대리구매 사이트">
+  <meta name="description" content="POPRUN - 줄 서기 어려운 디저트 팝업, 대신 다녀옵니다.">
   <title>POPRUN | 디저트 팝업 대리구매</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>POPRUN</h1>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="logo">POPRUN<span class="logo-dot">.</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+      <nav id="site-nav" class="site-nav" aria-label="주 메뉴">
+        <!-- 큰 메뉴 3개. 마우스를 올리면 서브목록 3개가 한꺼번에 펼쳐져요 -->
+        <ul class="gnav" id="gnav">
+          <li class="gnav-item">
+            <a class="gnav-top" href="#popups">팝업</a>
+            <ul class="gnav-sub">
+              <li><a href="#popups" data-filter-link="open">진행 중</a></li>
+              <li><a href="#popups" data-filter-link="soon">오픈 예정</a></li>
+              <li><a href="#popups" data-filter-link="closing">마감 임박</a></li>
+              <li><a href="#my-wishes">찜한 팝업</a></li>
+            </ul>
+          </li>
+          <li class="gnav-item">
+            <a class="gnav-top" href="#how">이용 안내</a>
+            <ul class="gnav-sub">
+              <li><a href="#how">이용 방법</a></li>
+              <li><a href="#fee">수수료</a></li>
+              <li><a href="#faq-area">배송 지역</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ul>
+          </li>
+          <li class="gnav-item">
+            <a class="gnav-top" href="#mypage">마이페이지</a>
+            <ul class="gnav-sub">
+              <li><a href="#my-orders">신청 내역</a></li>
+              <li><a href="#my-wishes">찜한 팝업</a></li>
+              <li><a href="#my-addresses">배송지</a></li>
+              <li><a href="#my-profile">내 정보</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="nav-utils">
+          <a href="#cart" class="nav-cta">장바구니 <span class="cart-count" id="cart-count">0</span></a>
+          <button type="button" class="nav-account" id="nav-account">로그인</button>
+        </div>
+      </nav>
+    </div>
+    <!-- 서브목록 뒤에 깔리는 흰 띠 -->
+    <div class="gnav-band" aria-hidden="true"></div>
   </header>
 
-  <main>
+  <main id="top">
+    <!-- ================= 홈 화면 ================= -->
+    <div id="home-view">
+      <!-- 첫 화면: 글 + 대표 이미지 -->
+      <section class="hero wrap">
+        <div class="hero-text">
+          <p class="eyebrow">디저트 팝업 대리구매</p>
+          <h1 class="hero-title">오픈런은 내가 할게.<br>먹는 건 누가 할래?</h1>
+          <p class="hero-lead">
+            웨이팅 세 시간, 오후면 품절. 가고 싶었는데 못 간 디저트 팝업,
+            POPRUN 러너가 대신 줄 서서 집 앞까지 가져다줄게.
+          </p>
+          <div class="hero-actions">
+            <a href="#popups" class="btn btn-primary">팝업 고르러 가기</a>
+            <a href="#how" class="btn btn-text">어떻게 하는 거야?</a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <div class="ph ph-portrait">
+            <span class="ph-title">이미지 준비중</span>
+            <span class="ph-desc">대표 사진 · 팝업 현장 또는 받은 디저트 · 세로 4:5</span>
+          </div>
+          <!-- 대표 사진 모서리에 붙인 가격표 스티커 -->
+          <span class="sticker hero-sticker">당일 퀵 배송</span>
+        </figure>
+      </section>
+
+      <!-- 팝업 목록: 내용은 js/script.js 에서 그려요 -->
+      <section id="popups" class="section wrap">
+        <div class="section-head">
+          <div>
+            <h2>이번 주 팝업</h2>
+            <p class="section-sub">2026.12.09 기준 · 일정은 매장 사정으로 바뀔 수 있어요</p>
+          </div>
+          <div class="list-controls">
+            <div class="seg" role="group" aria-label="팝업 상태 필터">
+              <button class="seg-btn is-active" data-filter="all">전체</button>
+              <button class="seg-btn" data-filter="open">진행 중</button>
+              <button class="seg-btn" data-filter="soon">오픈 예정</button>
+              <button class="seg-btn" data-filter="closing">마감 임박</button>
+            </div>
+            <div class="seg" role="group" aria-label="정렬">
+              <button class="seg-btn is-active" data-sort="popular">인기순</button>
+              <button class="seg-btn" data-sort="latest">최신순</button>
+            </div>
+          </div>
+        </div>
+
+        <ol class="popup-list" id="popup-list"></ol>
+        <p class="popup-empty" id="popup-empty" hidden>조건에 맞는 팝업이 없어요.</p>
+
+        <div class="pager" id="pager">
+          <button class="pager-btn" id="pager-prev" aria-label="이전 팝업 5개">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <span class="pager-count" id="pager-count" aria-live="polite">1 / 1</span>
+          <button class="pager-btn" id="pager-next" aria-label="다음 팝업 5개">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 이용 방법: 왼쪽 사진, 오른쪽 세로 단계 -->
+      <section id="how" class="section wrap how">
+        <figure class="how-media">
+          <div class="ph ph-portrait">
+            <span class="ph-title">이미지 준비중</span>
+            <span class="ph-desc">러너가 줄 선 현장 사진 · 세로 4:5</span>
+          </div>
+        </figure>
+
+        <div class="how-body">
+          <h2>이용 방법</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-no">1</span>
+              <div>
+                <h3>담기</h3>
+                <p>원하는 팝업을 골라 희망 날짜와 메뉴, 수량을 적어 장바구니에 담아요.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">2</span>
+              <div>
+                <h3>신청 · 첫 결제</h3>
+                <p>기본료와 배송비를 결제하면 신청이 확정돼요. 여러 팝업을 한 번에 신청할 수 있어요.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">3</span>
+              <div>
+                <h3>줄 서기 · 상품값 결제</h3>
+                <p>러너가 대신 줄을 서고, 구매가 끝나면 영수증과 함께 메일을 보내드려요. 마이페이지에서 상품값을 결제해요.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">4</span>
+              <div>
+                <h3>배송</h3>
+                <p>상품값 결제가 끝나면 당일 퀵 또는 다음 날 택배로 보내드려요.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 수수료: 흰 띠 위에 가격을 가로로 -->
+      <section id="fee" class="band">
+        <div class="wrap">
+          <h2>수수료</h2>
+          <ul class="fee-items">
+            <li><span>대리구매 기본료 (팝업마다)</span><strong>8,000원</strong></li>
+            <li><span>구매 수수료</span><strong>상품가 10%</strong></li>
+            <li><span>당일 퀵 (서울 · 경기)</span><strong>12,000원</strong></li>
+            <li><span>다음 날 택배</span><strong>5,000원</strong></li>
+          </ul>
+          <div class="fee-foot">
+            <div class="ph ph-wide fee-receipt">
+              <span class="ph-title">이미지 준비중</span>
+              <span class="ph-desc">영수증 인증 예시 사진 · 가로 3:2</span>
+            </div>
+            <div class="fee-note">
+              <p><strong>같은 날, 같은 건물</strong>에 있는 팝업을 함께 신청하면 배송비는 한 번만 받아요.</p>
+              <p>결제는 두 번이에요. 신청할 때 <strong>기본료 + 배송비</strong>, 구매가 끝나면 영수증을 보고 <strong>상품값 + 구매 수수료</strong>를 결제해요.</p>
+              <p>하나도 못 사면 배송비는 환불하고, 기본료는 1년 동안 쓸 수 있는 적립금으로 돌려드려요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 장바구니 · 신청 -->
+      <section id="cart" class="section wrap">
+        <div class="section-head">
+          <h2>장바구니</h2>
+        </div>
+
+        <!-- 로그인 전 -->
+        <div class="cart-guest" id="cart-guest">
+          <p>팝업 목록에서 <strong>담기</strong>를 누르면 신청서가 여기에 모여요. 담으려면 로그인이 필요해요.</p>
+          <button type="button" class="btn btn-primary" data-open-login>로그인</button>
+        </div>
+
+        <!-- 로그인 후 -->
+        <div class="cart-member" id="cart-member" hidden>
+          <p class="cart-empty" id="cart-empty">아직 담은 팝업이 없어요. <a href="#popups">팝업 고르러 가기</a></p>
+
+          <div class="request-grid" id="cart-grid" hidden>
+            <div>
+              <ul class="cart-list" id="cart-list"></ul>
+
+              <form class="request-form checkout-form" id="checkout-form" novalidate>
+                <h3 class="form-title">받는 분</h3>
+
+                <fieldset class="field">
+                  <legend>배송 방법</legend>
+                  <div class="radio-row">
+                    <label><input type="radio" name="delivery" value="quick" data-fee="12000" checked> 당일 퀵 (서울 · 경기)</label>
+                    <label><input type="radio" name="delivery" value="parcel" data-fee="5000"> 다음 날 택배</label>
+                  </div>
+                </fieldset>
+
+                <div class="field-row">
+                  <label class="field">
+                    <span>이름</span>
+                    <input type="text" name="name" autocomplete="name" required>
+                  </label>
+                  <label class="field">
+                    <span>연락처</span>
+                    <input type="tel" name="phone" autocomplete="tel" placeholder="010-0000-0000" required>
+                  </label>
+                </div>
+
+                <label class="field" id="saved-address-field" hidden>
+                  <span>저장한 배송지</span>
+                  <select id="saved-address"></select>
+                </label>
+
+                <label class="field">
+                  <span>받을 주소</span>
+                  <input type="text" name="address" autocomplete="street-address" required>
+                </label>
+
+                <label class="check">
+                  <input type="checkbox" name="save_address"> 이 주소를 배송지로 저장
+                </label>
+
+                <h3 class="form-title">결제 수단</h3>
+                <div class="pay-methods" role="radiogroup" aria-label="결제 수단">
+                  <label class="pay-method"><input type="radio" name="pay_method" value="card" checked><span>신용 · 체크카드</span></label>
+                  <label class="pay-method"><input type="radio" name="pay_method" value="tosspay"><span>토스페이</span></label>
+                  <label class="pay-method"><input type="radio" name="pay_method" value="kakaopay"><span>카카오페이</span></label>
+                  <label class="pay-method"><input type="radio" name="pay_method" value="naverpay"><span>네이버페이</span></label>
+                </div>
+
+                <div class="pay-guide">
+                  <p class="pay-guide-title">결제는 두 번 나눠서 해요</p>
+                  <ol>
+                    <li><strong>지금</strong> 기본료와 배송비를 결제하면 신청이 확정돼요.</li>
+                    <li><strong>구매 후</strong> 영수증과 함께 메일이 가요. 마이페이지에서 상품값과 구매 수수료를 결제하면 배송이 출발해요.</li>
+                  </ol>
+                  <p>당일 퀵은 구매 완료 메일을 받으면 바로 결제해 주세요. 하나도 못 사면 배송비는 환불하고, 기본료는 적립금으로 돌려드려요.</p>
+                </div>
+
+                <p class="form-error" id="checkout-error" role="alert" hidden></p>
+                <button type="submit" class="btn btn-primary btn-block" id="checkout-submit">결제하고 신청하기</button>
+              </form>
+            </div>
+
+            <aside class="estimate" aria-live="polite">
+              <p class="estimate-label">지금 결제할 금액</p>
+              <dl class="estimate-list">
+                <div><dt>기본료 <span id="est-count">0</span>곳</dt><dd id="est-base">0원</dd></div>
+                <div><dt>배송비 <span id="est-groups">0</span>회</dt><dd id="est-delivery">0원</dd></div>
+                <div><dt>적립금 사용</dt><dd id="est-credit">0원</dd></div>
+              </dl>
+              <p class="estimate-total"><span>결제 금액</span><strong id="est-now">0원</strong></p>
+
+              <p class="estimate-label estimate-later-label">구매 후 결제할 금액 (예상)</p>
+              <dl class="estimate-list">
+                <div><dt>상품 금액</dt><dd id="est-price">0원</dd></div>
+                <div><dt>구매 수수료 10%</dt><dd id="est-fee">0원</dd></div>
+              </dl>
+              <p class="estimate-total estimate-total-later"><span>예상</span><strong id="est-later">0원</strong></p>
+              <p class="estimate-note">같은 날 같은 건물은 배송비 한 번. 구매 후 금액은 영수증 기준으로 정해져요.</p>
+            </aside>
+          </div>
+
+          <div class="request-done" id="request-done" hidden>
+            <h3>결제가 끝나고 신청이 확정됐어요.</h3>
+            <p>담당 러너가 배정되면 30분 안에 문자로 연락드릴게요. 구매가 끝나면 메일을 보내드리니, 마이페이지에서 상품값을 결제해 주세요.</p>
+            <a href="#mypage" class="btn btn-text">마이페이지에서 보기</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 자주 묻는 질문: 왼쪽 제목, 오른쪽 목록 -->
+      <section id="faq" class="section wrap faq-section">
+        <h2>자주 묻는<br>질문</h2>
+        <div class="faq">
+          <details>
+            <summary>품절되면 어떻게 되나요?</summary>
+            <p>현장에서 바로 연락드려 대체 메뉴를 고르실 수 있어요. 아무것도 구매하지 못하면 배송비는 환불하고, 기본료 8,000원은 적립금으로 돌려드려요.</p>
+          </details>
+          <details>
+            <summary>결제는 언제, 몇 번 하나요?</summary>
+            <p>두 번이에요. 신청할 때 기본료와 배송비를 결제하고, 구매가 끝나면 영수증과 함께 메일을 보내드려요. 그때 마이페이지에서 상품값과 구매 수수료를 결제하면 배송이 출발해요.</p>
+          </details>
+          <details>
+            <summary>어떤 결제 수단을 쓸 수 있나요?</summary>
+            <p>신용 · 체크카드, 토스페이, 카카오페이, 네이버페이를 쓸 수 있어요.</p>
+          </details>
+          <details>
+            <summary>적립금은 어떻게 쓰나요?</summary>
+            <p>다음 신청 때 기본료와 배송비 결제에 쓸 수 있어요. 적립된 날부터 1년 동안 쓸 수 있고, 상품값 결제에는 쓸 수 없어요.</p>
+          </details>
+          <details>
+            <summary>1인 구매 수량 제한이 있는 팝업은요?</summary>
+            <p>팝업의 규칙을 그대로 따릅니다. 제한보다 많은 수량은 구매해 드릴 수 없어요.</p>
+          </details>
+          <details>
+            <summary>사전 예약제 팝업도 가능한가요?</summary>
+            <p>예약 방식에 따라 달라요. 신청서를 보내주시면 가능 여부를 먼저 확인해서 알려드릴게요.</p>
+          </details>
+          <details>
+            <summary>신청은 언제까지 해야 하나요?</summary>
+            <p>당일 구매는 오전 9시까지, 오픈 예정 팝업은 오픈 전날 저녁 8시까지 신청해 주세요.</p>
+          </details>
+          <details>
+            <summary>신청을 취소할 수 있나요?</summary>
+            <p>러너가 배정되기 전, "접수" 단계에서는 마이페이지에서 바로 취소할 수 있어요. 그 뒤에는 문의로 연락해 주세요.</p>
+          </details>
+          <details id="faq-area">
+            <summary>어느 지역까지 가능한가요?</summary>
+            <p>서울과 경기도에서 열리는 팝업을 대신 다녀와요. 당일 퀵도 서울·경기 주소로 보내드리고, 그 밖의 지역은 다음 날 택배로 보내드려요.</p>
+          </details>
+          <details>
+            <summary>보관이 까다로운 디저트도 배송되나요?</summary>
+            <p>케이크, 아이스크림, 생크림 디저트는 보냉 포장 후 당일 퀵으로만 보내드려요.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= 마이페이지 화면 ================= -->
+    <div id="mypage-view" class="wrap mypage" hidden>
+      <div class="mypage-head">
+        <div>
+          <p class="eyebrow">마이페이지</p>
+          <h1 class="mypage-title"><span id="my-name">회원</span>님의 POPRUN</h1>
+          <p class="my-credit">적립금 <strong id="my-credit">0원</strong> <span>· 품절되면 기본료가 적립돼요</span></p>
+        </div>
+        <div class="mypage-head-actions">
+          <a href="#top" class="btn btn-text">홈으로</a>
+          <button type="button" class="btn btn-text" id="logout-btn">로그아웃</button>
+        </div>
+      </div>
+
+      <nav class="mypage-tabs" aria-label="마이페이지 메뉴">
+        <a href="#my-orders">신청 내역</a>
+        <a href="#my-wishes">찜한 팝업</a>
+        <a href="#my-addresses">배송지</a>
+        <a href="#my-profile">내 정보</a>
+      </nav>
+
+      <section class="my-section" id="my-orders">
+        <h2>신청 내역</h2>
+        <div id="orders-list"></div>
+      </section>
+
+      <section class="my-section" id="my-wishes">
+        <h2>찜한 팝업</h2>
+        <ul class="wish-list" id="wish-list"></ul>
+      </section>
+
+      <section class="my-section" id="my-addresses">
+        <h2>배송지</h2>
+        <ul class="address-list" id="address-list"></ul>
+        <form class="address-form" id="address-form" novalidate>
+          <label class="field">
+            <span>이름 (선택)</span>
+            <input type="text" name="label" maxlength="20" placeholder="집, 회사">
+          </label>
+          <label class="field address-field">
+            <span>주소</span>
+            <input type="text" name="address" maxlength="200" required>
+          </label>
+          <button type="submit" class="btn btn-primary">추가</button>
+        </form>
+        <p class="form-error" id="address-error" role="alert" hidden></p>
+      </section>
+
+      <section class="my-section" id="my-profile">
+        <h2>내 정보</h2>
+        <form class="request-form profile-form" id="profile-form" novalidate>
+          <label class="field">
+            <span>이메일 / 로그인 방법</span>
+            <input type="text" id="profile-email" readonly>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>이름</span>
+              <input type="text" name="name" maxlength="50" autocomplete="name">
+            </label>
+            <label class="field">
+              <span>연락처</span>
+              <input type="tel" name="phone" placeholder="010-0000-0000" autocomplete="tel">
+            </label>
+          </div>
+          <p class="form-error" id="profile-error" role="alert" hidden></p>
+          <p class="form-ok" id="profile-ok" hidden>저장했어요.</p>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </form>
+      </section>
+    </div>
   </main>
 
-  <footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="logo">POPRUN<span class="logo-dot">.</span></p>
+      <p>줄 서기 어려운 디저트 팝업, 대신 다녀옵니다.</p>
+      <p class="footer-small">문의 hello@poprun.example · 평일 10:00 – 19:00</p>
+    </div>
   </footer>
 
+  <!-- ================= 로그인 창 ================= -->
+  <dialog class="modal" id="login-modal" aria-labelledby="login-title">
+    <button type="button" class="modal-close" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="login-title">로그인</h2>
+    <p class="modal-sub" id="login-reason">담기와 찜, 신청은 로그인 후에 할 수 있어요.</p>
+
+    <!-- 카카오 버튼 색은 카카오 디자인 가이드에서 정한 노란색이라 예외로 씀 -->
+    <button type="button" class="btn btn-kakao btn-block" id="kakao-login">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7.03 4 3 7.13 3 11c0 2.5 1.68 4.69 4.2 5.93l-.86 3.14c-.08.28.24.5.48.34l3.73-2.47c.47.05.95.08 1.45.08 4.97 0 9-3.13 9-7s-4.03-7-9-7z"/></svg>
+      카카오로 시작하기
+    </button>
+
+    <div class="divider"><span>또는 이메일</span></div>
+
+    <div class="seg auth-tabs" role="tablist">
+      <button type="button" class="seg-btn is-active" data-auth-mode="login" role="tab">로그인</button>
+      <button type="button" class="seg-btn" data-auth-mode="signup" role="tab">회원가입</button>
+    </div>
+
+    <form class="request-form" id="email-form" novalidate>
+      <label class="field signup-only" hidden>
+        <span>이름</span>
+        <input type="text" name="name" maxlength="50" autocomplete="name">
+      </label>
+      <label class="field">
+        <span>이메일</span>
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label class="field">
+        <span>비밀번호</span>
+        <input type="password" name="password" autocomplete="current-password" minlength="6" required>
+      </label>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+      <p class="form-ok" id="login-ok" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block" id="email-submit">로그인</button>
+    </form>
+  </dialog>
+
+  <!-- ================= 담기 창 ================= -->
+  <dialog class="modal" id="add-modal" aria-labelledby="add-title">
+    <button type="button" class="modal-close" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="modal-sub" id="add-place"></p>
+    <h2 id="add-title">팝업 이름</h2>
+
+    <form class="request-form" id="add-form" novalidate>
+      <label class="field">
+        <span>희망 구매일</span>
+        <input type="date" name="visit_date" required>
+      </label>
+      <label class="field">
+        <span>원하는 메뉴와 수량</span>
+        <textarea name="items" rows="3" maxlength="500" placeholder="예) 쿠키 박스 2개" required></textarea>
+      </label>
+      <label class="field">
+        <span>예상 상품 금액 (원, 선택)</span>
+        <input type="number" name="est_price" min="0" step="1000" placeholder="30000" inputmode="numeric">
+      </label>
+      <p class="form-error" id="add-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">장바구니에 담기</button>
+    </form>
+  </dialog>
+
+  <!-- ================= 결제 창 (연습용: 실제 결제 없음) ================= -->
+  <dialog class="modal pay-modal" id="pay-modal" aria-labelledby="pay-title">
+    <button type="button" class="modal-close" data-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="modal-sub" id="pay-what">신청 결제</p>
+    <h2 id="pay-title">결제하기</h2>
+
+    <dl class="estimate-list pay-summary">
+      <div><dt>결제 수단</dt><dd id="pay-method">신용 · 체크카드</dd></div>
+      <div><dt>결제 금액</dt><dd><strong id="pay-amount">0원</strong></dd></div>
+    </dl>
+
+    <p class="pay-practice">연습용 사이트라 실제로 결제되지 않아요.</p>
+
+    <div class="pay-state" id="pay-state" hidden>
+      <span class="pay-bar" aria-hidden="true"><span></span></span>
+      <span id="pay-state-text" role="status">결제 중…</span>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-block" id="pay-confirm">결제하기</button>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
